@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1F2820">
+<title>Ireland — May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4EDE0;
+    --paper-dark: #E8DCC0;
+    --ink: #1A2218;
+    --ink-soft: #4A5446;
+    --moss: #2D4A3A;
+    --moss-light: #4A6B54;
+    --rust: #B85C3A;
+    --rust-soft: #D4906F;
+    --rule: rgba(26, 34, 24, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle paper texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184, 92, 58, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(45, 74, 58, 0.04) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  /* Hero */
+  .hero {
+    padding: 64px 24px 48px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+  }
+  .hero-eyebrow {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--moss);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144;
+    font-size: clamp(56px, 14vw, 120px);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rust);
+  }
+  .hero-meta {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    margin-top: 32px;
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .hero-meta span { display: inline-flex; flex-direction: column; }
+  .hero-meta strong {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--moss);
+    font-weight: 600;
+    font-family: 'Hanken Grotesk', sans-serif;
+    margin-bottom: 4px;
+  }
+
+  /* Sticky day nav */
+  .day-nav {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    z-index: 100;
+    padding: 12px 24px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .day-nav::-webkit-scrollbar { display: none; }
+  .day-nav-inner {
+    display: flex;
+    gap: 4px;
+    min-width: max-content;
+  }
+  .day-nav a {
+    display: inline-block;
+    padding: 8px 14px;
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .day-nav a:hover, .day-nav a:active {
+    background: var(--moss);
+    color: var(--paper);
+  }
+
+  /* Section structure */
+  section {
+    padding: 56px 24px;
+    border-bottom: 1px solid var(--rule);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-eyebrow {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--moss);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 96;
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--rust);
+    font-weight: 400;
+  }
+
+  /* Day card */
+  .day-card { scroll-margin-top: 80px; }
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .day-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-variation-settings: "opsz" 144;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--rust);
+  }
+  .day-meta {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--moss);
+    font-weight: 600;
+  }
+  .day-title {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 96;
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .day-goal {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    margin-bottom: 32px;
+    padding-left: 16px;
+    border-left: 2px solid var(--rust);
+  }
+
+  /* Schedule */
+  .schedule {
+    margin: 24px 0;
+  }
+  .schedule-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .schedule-row:last-child { border-bottom: 1px solid var(--rule); }
+  .schedule-time {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 14;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--moss);
+    letter-spacing: 0.02em;
+  }
+  .schedule-event {
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .schedule-event strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Callouts */
+  .callout {
+    background: var(--paper-dark);
+    border-left: 3px solid var(--moss);
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .callout.warn { border-left-color: var(--rust); }
+  .callout strong {
+    display: block;
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--moss);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .callout.warn strong { color: var(--rust); }
+
+  /* Budget pill */
+  .budget {
+    display: inline-block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule);
+    width: 100%;
+  }
+  .budget strong {
+    color: var(--moss);
+    font-weight: 600;
+    font-style: normal;
+    font-family: 'Hanken Grotesk', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  /* Generic content */
+  p { margin-bottom: 16px; font-size: 15px; line-height: 1.65; }
+  p strong { font-weight: 600; color: var(--ink); }
+  
+  ul.clean {
+    list-style: none;
+    padding: 0;
+  }
+  ul.clean li {
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  ul.clean li:last-child { border-bottom: 1px solid var(--rule); }
+  ul.clean li strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--moss);
+    margin-bottom: 4px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .data-table th, .data-table td {
+    text-align: left;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .data-table th {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--moss);
+    font-weight: 700;
+    border-bottom: 2px solid var(--moss);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+
+  /* Flight cards */
+  .flight-options { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+  .flight-card {
+    padding: 18px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: rgba(244, 237, 224, 0.5);
+  }
+  .flight-card.recommended {
+    border-color: var(--moss);
+    border-width: 2px;
+    background: var(--paper-dark);
+    position: relative;
+  }
+  .flight-card.recommended::before {
+    content: "Recommended";
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    background: var(--moss);
+    color: var(--paper);
+    padding: 3px 10px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 2px;
+  }
+  .flight-label {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .flight-price {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--moss);
+    margin: 6px 0;
+  }
+  .flight-price small {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .flight-detail {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Stress test grid */
+  .check-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 20px 0;
+  }
+  .check-item {
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .check-item:last-child { border-bottom: 1px solid var(--rule); }
+  .check-mark {
+    color: var(--moss);
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .check-mark.todo { color: var(--rust); }
+  .check-text strong { color: var(--ink); display: block; margin-bottom: 2px; }
+  .check-text span { color: var(--ink-soft); }
+
+  /* Booking priority */
+  .booking-tier {
+    margin: 24px 0;
+    padding-left: 16px;
+    border-left: 3px solid var(--moss);
+  }
+  .booking-tier.soon { border-left-color: var(--rust-soft); }
+  .booking-tier.later { border-left-color: var(--rule); }
+  .booking-tier h4 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .booking-tier ul {
+    list-style: none;
+    padding: 0;
+  }
+  .booking-tier li {
+    padding: 4px 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 16px;
+  }
+  .booking-tier li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--moss);
+  }
+
+  /* Budget summary */
+  .budget-table {
+    margin: 24px 0;
+  }
+  .budget-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .budget-row:last-child { border-bottom: none; }
+  .budget-row.total {
+    border-top: 2px solid var(--moss);
+    margin-top: 12px;
+    padding-top: 14px;
+    border-bottom: none;
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--moss);
+  }
+  .budget-row .amount {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 14;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  /* Reference card */
+  .reference {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px 24px;
+    margin: 0;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .reference .section-eyebrow { color: var(--rust-soft); }
+  .reference .section-title { color: var(--paper); }
+  .reference-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .reference-item {
+    border-top: 1px solid rgba(244, 237, 224, 0.15);
+    padding-top: 12px;
+  }
+  .reference-item strong {
+    display: block;
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust-soft);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .reference-item span {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    color: var(--paper);
+  }
+
+  /* Footer */
+  footer {
+    padding: 32px 24px;
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* Desktop */
+  @media (min-width: 768px) {
+    section { padding: 80px 48px; }
+    .hero { padding: 96px 48px 64px; }
+    .day-nav { padding: 16px 48px; }
+    .schedule-row { grid-template-columns: 100px 1fr; gap: 24px; }
+    .reference-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .day-nav a { font-size: 13px; padding: 10px 18px; }
+    .reference { padding: 56px 48px; }
+  }
+
+  /* Print friendly */
+  @media print {
+    .day-nav { display: none; }
+    body { background: white; }
+    section { page-break-inside: avoid; }
+  }
+
+  /* Page load animation */
+  .hero-title, .hero-eyebrow, .hero-meta {
+    opacity: 0;
+    animation: rise 0.8s ease forwards;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.2s; }
+  .hero-meta { animation-delay: 0.4s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-eyebrow">A family trip · 8 days</div>
+  <h1 class="hero-title">Ireland<br><em>May 2026</em></h1>
+  <div class="hero-meta">
+    <span><strong>When</strong>20 — 28 May</span>
+    <span><strong>Who</strong>Preetham, Prashanthi, Adi</span>
+    <span><strong>Route</strong>Dublin → Galway → Killarney</span>
+  </div>
+</header>
+
+<!-- Day nav -->
+<nav class="day-nav" aria-label="Day navigation">
+  <div class="day-nav-inner">
+    <a href="#planning">Planning</a>
+    <a href="#day1">Day 1</a>
+    <a href="#day2">Day 2</a>
+    <a href="#day3">Day 3</a>
+    <a href="#day4">Day 4</a>
+    <a href="#day5">Day 5</a>
+    <a href="#day6">Day 6</a>
+    <a href="#day7">Day 7</a>
+    <a href="#day8">Day 8</a>
+    <a href="#stress">Checklist</a>
+    <a href="#budget">Budget</a>
+    <a href="#reference">Reference</a>
+  </div>
+</nav>
+
+<!-- Planning overview -->
+<section id="planning">
+  <div class="section-eyebrow">The shape of it</div>
+  <h2 class="section-title">A balanced loop, <em>kid-anchored</em>.</h2>
+
+  <p>Eight days. Three bases. Roughly twelve hours of driving spread across five days, none longer than three hours fifteen. Dublin first while jet lag is real, west coast for drama, Killarney for the day Adi will remember most.</p>
+
+  <p><strong>Trade-off worth knowing:</strong> this route skips Aran Islands. Doing both Cliffs of Moher and Aran properly takes a third Galway night, which then forces dropping Gap of Dunloe in Killarney. Better to save Aran for next time.</p>
+
+  <h3 style="font-family:'Fraunces',serif;font-style:italic;font-size:22px;font-weight:500;margin-top:40px;margin-bottom:16px;color:var(--moss);">Flights</h3>
+
+  <div class="flight-options">
+    <div class="flight-card">
+      <div class="flight-label">Best price</div>
+      <div class="flight-price">$750–900<small> per person</small></div>
+      <div class="flight-detail">Aer Lingus economy basic. No changes, restricted bags. Family total ~$2,400.</div>
+    </div>
+    <div class="flight-card recommended">
+      <div class="flight-label">Best value</div>
+      <div class="flight-price">$950–1,150<small> per person</small></div>
+      <div class="flight-detail">Aer Lingus economy smart. Free changes, 23kg checked bag, seat selection. Family total ~$3,000. Flexibility matters with a kid.</div>
+    </div>
+    <div class="flight-card">
+      <div class="flight-label">Premium economy</div>
+      <div class="flight-price">$1,500–1,800<small> per person</small></div>
+      <div class="flight-detail">Wider seat, better food, priority boarding. Worth it for an overnight if budget allows.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Preclearance advantage</strong>
+    Aer Lingus runs US Preclearance in Dublin. You clear immigration before boarding the return flight and land at IAD as a domestic arrival. Saves 60 to 90 minutes versus connecting through other US airports. Be at DUB by 8:30am on the morning of departure.
+  </div>
+
+  <h3 style="font-family:'Fraunces',serif;font-style:italic;font-size:22px;font-weight:500;margin-top:40px;margin-bottom:16px;color:var(--moss);">Hotels</h3>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Stay</th><th>Hotel</th><th>€/night</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Dublin N1–2</td><td>The Alex (Trinity adjacent)</td><td>~280</td></tr>
+      <tr><td>Galway N3–4</td><td>The Galmont (Lough Atalia)</td><td>~250</td></tr>
+      <tr><td>Killarney N5–6</td><td>Hotel Europe (lakeside)</td><td>~400</td></tr>
+      <tr><td>Dublin N7</td><td>Maldron Dublin Airport</td><td>~150</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--ink-soft);font-style:italic;margin-top:8px;">Total ~€2,010. Book all four with free cancellation immediately as placeholders.</p>
+
+  <h3 style="font-family:'Fraunces',serif;font-style:italic;font-size:22px;font-weight:500;margin-top:40px;margin-bottom:16px;color:var(--moss);">The car</h3>
+  <p>Pick up at Dublin Airport on Day 3. Skip the first two days and save €100 plus parking stress. Compact SUV (Qashqai class), automatic, with full Super CDW insurance. Most US credit card auto coverage is invalid in Ireland — do not skip the rental insurance. Estimated €350 to €500 for six days.</p>
+</section>
+
+<!-- DAY 1 -->
+<section id="day1" class="day-card">
+  <div class="day-header">
+    <span class="day-num">01</span>
+    <span class="day-meta">Thu · 21 May · Dublin</span>
+  </div>
+  <h2 class="day-title">Arrival, slow.</h2>
+  <p class="day-goal">Stay vertical until 9pm local. That is the entire job.</p>
+
+  <div class="schedule">
+    <div class="schedule-row"><span class="schedule-time">5:30am</span><span class="schedule-event">Land DUB. Clear immigration (~30 min).</span></div>
+    <div class="schedule-row"><span class="schedule-time">7:00am</span><span class="schedule-event">Aircoach (€10pp) or taxi (~€35) to The Alex. Drop bags.</span></div>
+    <div class="schedule-row"><span class="schedule-time">8:00am</span><span class="schedule-event">Breakfast at <strong>Brother Hubbard</strong> (Capel St). Veg-friendly, real coffee.</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:30am</span><span class="schedule-event">Slow walk: O'Connell St → Liffey → Temple Bar → Trinity grounds.</span></div>
+    <div class="schedule-row"><span class="schedule-time">12:30pm</span><span class="schedule-event">Lunch at <strong>The Bank on College Green</strong>.</span></div>
+    <div class="schedule-row"><span class="schedule-time">2:00pm</span><span class="schedule-event">Rooms ready. <strong>Nap window: 2 to 4pm MAX.</strong> Set three alarms.</span></div>
+    <div class="schedule-row"><span class="schedule-time">4:30pm</span><span class="schedule-event">St. Stephen's Green walk. Daylight on faces.</span></div>
+    <div class="schedule-row"><span class="schedule-time">6:00pm</span><span class="schedule-event">Early dinner at <strong>The Woollen Mills</strong> (riverside, kids menu, veg curry).</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:00pm</span><span class="schedule-event">Bed. Full stop.</span></div>
+  </div>
+
+  <div class="callout">
+    <strong>If it rains</strong>
+    Swap outdoor walks for browsing Avoca on Suffolk Street and the National Museum of Archaeology on Kildare Street (free, contains the Tara Brooch and bog bodies).
+  </div>
+
+  <div class="budget"><strong>Daily budget</strong> ~€280 food and transit, hotel separate</div>
+</section>
+
+<!-- DAY 2 -->
+<section id="day2" class="day-card">
+  <div class="day-header">
+    <span class="day-num">02</span>
+    <span class="day-meta">Fri · 22 May · Dublin</span>
+  </div>
+  <h2 class="day-title">Dublin proper.</h2>
+  <p class="day-goal">Hit the iconic stuff while energy is fresh. Hard stop by 6pm.</p>
+
+  <div class="schedule">
+    <div class="schedule-row"><span class="schedule-time">8:00am</span><span class="schedule-event">Hotel breakfast.</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:00am</span><span class="schedule-event"><strong>Trinity College Old Library + Book of Kells.</strong> Pre-book 9am slot.</span></div>
+    <div class="schedule-row"><span class="schedule-time">10:30am</span><span class="schedule-event">Walk to EPIC along the Liffey (15 min).</span></div>
+    <div class="schedule-row"><span class="schedule-time">11:00am</span><span class="schedule-event"><strong>EPIC The Irish Emigration Museum</strong> (~1.5h). Interactive, narrative-driven, perfect for an 11-year-old. Sets the emotional context for the trip.</span></div>
+    <div class="schedule-row"><span class="schedule-time">12:45pm</span><span class="schedule-event">Lunch at <strong>Cornucopia</strong> (Wicklow St). Dublin's most famous vegetarian restaurant.</span></div>
+    <div class="schedule-row"><span class="schedule-time">2:30pm</span><span class="schedule-event"><strong>Pick one based on weather:</strong></span></div>
+    <div class="schedule-row"><span class="schedule-time">→ sunny</span><span class="schedule-event">Phoenix Park + Dublin Zoo. Half-day.</span></div>
+    <div class="schedule-row"><span class="schedule-time">→ rainy</span><span class="schedule-event">Dublinia (Viking + Medieval museum) + Christ Church.</span></div>
+    <div class="schedule-row"><span class="schedule-time">7:00pm</span><span class="schedule-event">Dinner at <strong>Pichet</strong> or <strong>Pig's Ear</strong>.</span></div>
+    <div class="schedule-row"><span class="schedule-time">8:30pm</span><span class="schedule-event">Optional 7pm trad session at <strong>The Cobblestone</strong>. Skip if energy gone.</span></div>
+  </div>
+
+  <div class="callout warn">
+    <strong>Book tonight</strong>
+    Cliffs Cruise from Doolin for Day 4 — doolin2aranferries.com. ~€25 adult, €15 child.
+  </div>
+
+  <div class="budget"><strong>Daily budget</strong> ~€350</div>
+</section>
+
+<!-- DAY 3 -->
+<section id="day3" class="day-card">
+  <div class="day-header">
+    <span class="day-num">03</span>
+    <span class="day-meta">Sat · 23 May · Dublin to Galway</span>
+  </div>
+  <h2 class="day-title">West, with a stop.</h2>
+  <p class="day-goal">Gentle driving day with one inland scenic stop. Settle into Galway by dinner.</p>
+
+  <div class="schedule">
+    <div class="schedule-row"><span class="schedule-time">8:00am</span><span class="schedule-event">Breakfast and pack.</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:30am</span><span class="schedule-event">Taxi to Dublin Airport. Pick up rental car. Allow 45 min for paperwork.</span></div>
+    <div class="schedule-row"><span class="schedule-time">10:30am</span><span class="schedule-event">M4/M6 westbound.</span></div>
+    <div class="schedule-row"><span class="schedule-time">12:00pm</span><span class="schedule-event"><strong>Stop: Clonmacnoise.</strong> Early Christian monastery on the Shannon. Round towers, Celtic crosses. ~1 hour. Lunch in Athlone after.</span></div>
+    <div class="schedule-row"><span class="schedule-time">2:30pm</span><span class="schedule-event">Continue west. Arrive Galway ~4pm. Check in to The Galmont.</span></div>
+    <div class="schedule-row"><span class="schedule-time">4:30pm</span><span class="schedule-event">Walk into city (10 min). Latin Quarter, Spanish Arch, Galway Cathedral, Eyre Square. Street performers will have Adi mesmerised.</span></div>
+    <div class="schedule-row"><span class="schedule-time">7:00pm</span><span class="schedule-event">Dinner at <strong>Ard Bia at Nimmos</strong>. <em>Reservation required, book Day 1.</em></span></div>
+    <div class="schedule-row"><span class="schedule-time">9:00pm</span><span class="schedule-event">Optional pub stop at Tig Coili or The Quays. Family-friendly until 9pm.</span></div>
+  </div>
+
+  <p><strong>Driving:</strong> 2h 15m direct, 3h with Clonmacnoise. Easy.</p>
+
+  <div class="budget"><strong>Daily budget</strong> ~€350 food, fuel, admissions</div>
+</section>
+
+<!-- DAY 4 -->
+<section id="day4" class="day-card">
+  <div class="day-header">
+    <span class="day-num">04</span>
+    <span class="day-meta">Sun · 24 May · The Cliffs</span>
+  </div>
+  <h2 class="day-title">Cliffs, Burren, Doolin.</h2>
+  <p class="day-goal">The big scenic day. Pack a rain shell. Pack water.</p>
+
+  <div class="schedule">
+    <div class="schedule-row"><span class="schedule-time">8:00am</span><span class="schedule-event">Breakfast. Layer up.</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:00am</span><span class="schedule-event">Drive south to the Burren (~1 hour).</span></div>
+    <div class="schedule-row"><span class="schedule-time">10:00am</span><span class="schedule-event"><strong>Aillwee Cave + Birds of Prey Centre.</strong> Cave tour (Adi will love it — bear bones), then live falconry display at noon. Eagles flown overhead.</span></div>
+    <div class="schedule-row"><span class="schedule-time">12:00pm</span><span class="schedule-event">Drive to Doolin (45 min). Moonscape limestone — pull over for photos.</span></div>
+    <div class="schedule-row"><span class="schedule-time">12:45pm</span><span class="schedule-event">Lunch at <strong>Gus O'Connor's Pub</strong>, Doolin. Live trad music often at lunch.</span></div>
+    <div class="schedule-row"><span class="schedule-time">2:00pm</span><span class="schedule-event"><strong>Cliffs Cruise from Doolin Pier.</strong> One hour. Sees the cliffs from below — dramatic, kid magnet. Pre-booked.</span></div>
+    <div class="schedule-row"><span class="schedule-time">3:30pm</span><span class="schedule-event">Drive 20 min to <strong>Cliffs of Moher visitor centre.</strong> Cliff path walk (~1.5h, safe railed sections).</span></div>
+    <div class="schedule-row"><span class="schedule-time">5:30pm</span><span class="schedule-event">Drive back to Galway via coastal road (1.5h, scenic).</span></div>
+    <div class="schedule-row"><span class="schedule-time">7:30pm</span><span class="schedule-event">Casual dinner at <strong>Kai Cafe</strong> (West End) or <strong>Anair</strong> if pushing the boat out.</span></div>
+  </div>
+
+  <div class="callout warn">
+    <strong>Weather backup</strong>
+    If the cliff top is fogged in (genuinely possible in May), the Cliffs Cruise still runs and you see them dramatically from below. Don't cancel. If full storm: pivot to Galway day — Galway City Museum, Galway Atlantaquaria, long lunch. Salvageable.
+  </div>
+
+  <div class="budget"><strong>Daily budget</strong> ~€380</div>
+</section>
+
+<!-- DAY 5 -->
+<section id="day5" class="day-card">
+  <div class="day-header">
+    <span class="day-num">05</span>
+    <span class="day-meta">Mon · 25 May · Galway to Killarney</span>
+  </div>
+  <h2 class="day-title">Bunratty and Adare.</h2>
+  <p class="day-goal">Adi's favourite day. Two stops that are pure kid magic.</p>
+
+  <div class="schedule">
+    <div class="schedule-row"><span class="schedule-time">8:30am</span><span class="schedule-event">Breakfast, check out, hit the road.</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:30am</span><span class="schedule-event">Drive south to <strong>Bunratty Castle and Folk Park</strong> (1h 15m).</span></div>
+    <div class="schedule-row"><span class="schedule-time">11:00am</span><span class="schedule-event"><strong>Bunratty.</strong> 15th-century castle plus a recreated Irish village — working farm, blacksmith, schoolhouse, weavers, animals, costumed actors. ~3 hours. Lunch at Mac's Pub inside.</span></div>
+    <div class="schedule-row"><span class="schedule-time">2:30pm</span><span class="schedule-event">Drive to <strong>Adare</strong> (~50 min). Picture-perfect thatched-cottage village. 30-min walk through.</span></div>
+    <div class="schedule-row"><span class="schedule-time">4:00pm</span><span class="schedule-event">Drive to <strong>Killarney</strong> (~1 hour). Check in to Hotel Europe.</span></div>
+    <div class="schedule-row"><span class="schedule-time">5:00pm</span><span class="schedule-event">Lakeshore path walk. Free hour for Adi at the hotel pool.</span></div>
+    <div class="schedule-row"><span class="schedule-time">7:30pm</span><span class="schedule-event">Dinner at hotel or drive into town to <strong>Treyvaud's</strong>.</span></div>
+  </div>
+
+  <div class="callout warn">
+    <strong>Book tonight</strong>
+    Gap of Dunloe boat trip for Day 7 — gapofdunloetours.com.
+  </div>
+
+  <p><strong>Driving:</strong> ~3h 15m total, broken up.</p>
+
+  <div class="budget"><strong>Daily budget</strong> ~€420</div>
+</section>
+
+<!-- DAY 6 -->
+<section id="day6" class="day-card">
+  <div class="day-header">
+    <span class="day-num">06</span>
+    <span class="day-meta">Tue · 26 May · Ring of Kerry</span>
+  </div>
+  <h2 class="day-title">The full loop.</h2>
+  <p class="day-goal">Long, but the Atlantic views are why people come to Ireland.</p>
+
+  <div class="schedule">
+    <div class="schedule-row"><span class="schedule-time">8:00am</span><span class="schedule-event">Early breakfast.</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:00am</span><span class="schedule-event">Drive <strong>counterclockwise</strong> (less tour-bus traffic this way).</span></div>
+    <div class="schedule-row"><span class="schedule-time">10:30am</span><span class="schedule-event"><strong>Kerry Cliffs near Portmagee.</strong> Quieter than Cliffs of Moher, similar drama, no crowds.</span></div>
+    <div class="schedule-row"><span class="schedule-time">11:30am</span><span class="schedule-event"><strong>Skellig Chocolate Factory</strong> in Ballinskelligs. Free tour, free samples. Adi bribery built in.</span></div>
+    <div class="schedule-row"><span class="schedule-time">12:30pm</span><span class="schedule-event">Lunch at <strong>Bridge Bar, Portmagee</strong>. Harbour views.</span></div>
+    <div class="schedule-row"><span class="schedule-time">2:00pm</span><span class="schedule-event">Drive over <strong>Coomakista Pass</strong>. Pull over at the viewpoint.</span></div>
+    <div class="schedule-row"><span class="schedule-time">2:45pm</span><span class="schedule-event"><strong>Kissane Sheep Farm sheepdog demonstration.</strong> Working sheepdog rounds up a flock on a mountainside. Adi anchor of the day.</span></div>
+    <div class="schedule-row"><span class="schedule-time">4:00pm</span><span class="schedule-event"><strong>Ladies View</strong> scenic stop.</span></div>
+    <div class="schedule-row"><span class="schedule-time">4:30pm</span><span class="schedule-event"><strong>Torc Waterfall</strong> short walk if energy allows.</span></div>
+    <div class="schedule-row"><span class="schedule-time">5:30pm</span><span class="schedule-event">Back at Hotel Europe. Pool hour.</span></div>
+    <div class="schedule-row"><span class="schedule-time">7:30pm</span><span class="schedule-event">Dinner at hotel or in Killarney town.</span></div>
+  </div>
+
+  <p><strong>Driving:</strong> ~6h spread across the day with constant stops. The drive <em>is</em> the experience.</p>
+
+  <div class="callout">
+    <strong>If heavy rain</strong>
+    Skip Ring of Kerry, do Muckross House and Gardens in the morning plus a jaunting car ride through Killarney National Park (~€60 family). Reschedule the loop to Day 7 if weather looks better then.
+  </div>
+
+  <div class="budget"><strong>Daily budget</strong> ~€380</div>
+</section>
+
+<!-- DAY 7 -->
+<section id="day7" class="day-card">
+  <div class="day-header">
+    <span class="day-num">07</span>
+    <span class="day-meta">Wed · 27 May · Killarney to Dublin Airport</span>
+  </div>
+  <h2 class="day-title">Gap of Dunloe, then east.</h2>
+  <p class="day-goal">One last magical Killarney moment, then a deliberate drive east with one final stop.</p>
+
+  <div class="schedule">
+    <div class="schedule-row"><span class="schedule-time">7:30am</span><span class="schedule-event">Early breakfast. Pack and check out by 9am.</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:00am</span><span class="schedule-event">Drive 15 min to Kate Kearney's Cottage.</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:30am</span><span class="schedule-event"><strong>Gap of Dunloe boat trip.</strong> Open boat through three connected lakes under MacGillycuddy's Reeks. ~2.5 hours. The most photogenic three hours of the trip.</span></div>
+    <div class="schedule-row"><span class="schedule-time">1:00pm</span><span class="schedule-event">Quick lunch in Killarney town. <strong>Murphy's Ice Cream</strong> for Adi.</span></div>
+    <div class="schedule-row"><span class="schedule-time">2:00pm</span><span class="schedule-event">Drive to <strong>Rock of Cashel</strong> (~2 hours via M8).</span></div>
+    <div class="schedule-row"><span class="schedule-time">4:00pm</span><span class="schedule-event"><strong>Rock of Cashel.</strong> Clifftop ruined cathedral, round tower, 12th-century chapel. ~75 min visit.</span></div>
+    <div class="schedule-row"><span class="schedule-time">5:30pm</span><span class="schedule-event">Drive to Dublin Airport (~1h 45m).</span></div>
+    <div class="schedule-row"><span class="schedule-time">7:30pm</span><span class="schedule-event">Check in to Maldron. Return rental car (allow 30 min).</span></div>
+    <div class="schedule-row"><span class="schedule-time">8:30pm</span><span class="schedule-event">Dinner at hotel, or taxi to Howth for harbourside meal at <strong>Aqua</strong>.</span></div>
+  </div>
+
+  <div class="callout">
+    <strong>If energy is gone</strong>
+    Skip Rock of Cashel, drive direct, eat in Dublin instead. Cashel adds 90 min — be honest about the family's energy.
+  </div>
+
+  <div class="budget"><strong>Daily budget</strong> ~€380</div>
+</section>
+
+<!-- DAY 8 -->
+<section id="day8" class="day-card">
+  <div class="day-header">
+    <span class="day-num">08</span>
+    <span class="day-meta">Thu · 28 May · Home</span>
+  </div>
+  <h2 class="day-title">Home.</h2>
+  <p class="day-goal">Get to airport calm, not rushed.</p>
+
+  <div class="schedule">
+    <div class="schedule-row"><span class="schedule-time">6:30am</span><span class="schedule-event">Wake. Breakfast at hotel.</span></div>
+    <div class="schedule-row"><span class="schedule-time">7:30am</span><span class="schedule-event">Hotel shuttle to airport.</span></div>
+    <div class="schedule-row"><span class="schedule-time">8:00am</span><span class="schedule-event">Check in.</span></div>
+    <div class="schedule-row"><span class="schedule-time">8:30am</span><span class="schedule-event"><strong>US Preclearance.</strong> Allow 60 min minimum. Full TSA + US immigration in Dublin.</span></div>
+    <div class="schedule-row"><span class="schedule-time">9:30am</span><span class="schedule-event">Airside. Last shopping (Butler's chocolates, Aran sweaters at the Irish goods shop).</span></div>
+    <div class="schedule-row"><span class="schedule-time">11:30am</span><span class="schedule-event">Board EI 119.</span></div>
+    <div class="schedule-row"><span class="schedule-time">2:00pm EST</span><span class="schedule-event">Land IAD as a domestic arrival. Bags, exit, home.</span></div>
+  </div>
+</section>
+
+<!-- Stress test -->
+<section id="stress">
+  <div class="section-eyebrow">Pre-flight check</div>
+  <h2 class="section-title">The <em>checklist</em>.</h2>
+
+  <div class="check-list">
+    <div class="check-item"><span class="check-mark">✓</span><span class="check-text"><strong>Jet lag vs hardest day</strong><span>Day 1 deliberately empty. Driving doesn't start until Day 3 when sleep resets.</span></span></div>
+    <div class="check-item"><span class="check-mark">✓</span><span class="check-text"><strong>Pacing</strong><span>One rest break per day minimum. Hotel pool / spa scheduled into Days 5–6.</span></span></div>
+    <div class="check-item"><span class="check-mark">✓</span><span class="check-text"><strong>Vegetarian meals</strong><span>Cornucopia, Brother Hubbard, Ard Bia, Kai, Treyvaud's all confirmed. Every restaurant slot tagged.</span></span></div>
+    <div class="check-item"><span class="check-mark">✓</span><span class="check-text"><strong>Climate delta</strong><span>DC May avg 75F → Ireland 60F. Layers and waterproof shells essential. Adi needs a warm jacket.</span></span></div>
+    <div class="check-item"><span class="check-mark">✓</span><span class="check-text"><strong>Weather contingencies</strong><span>Backup plans documented for Cliffs day and Ring of Kerry day.</span></span></div>
+    <div class="check-item"><span class="check-mark">✓</span><span class="check-text"><strong>Mobility</strong><span>All sites accessible. Cliffs has a paved path. Gap of Dunloe is the boat option (no hike).</span></span></div>
+    <div class="check-item"><span class="check-mark">✓</span><span class="check-text"><strong>Adi anchors</strong><span>EPIC, Aillwee Cave + falconry, Cliffs Cruise, Bunratty Folk Park, sheepdog demo, Gap of Dunloe boat. Every day.</span></span></div>
+    <div class="check-item"><span class="check-mark">✓</span><span class="check-text"><strong>Single point of failure</strong><span>Cliffs day is highest risk. Full-storm pivot to Galway day documented.</span></span></div>
+    <div class="check-item"><span class="check-mark">✓</span><span class="check-text"><strong>Return flight delay cascade</strong><span>Preclearance closes 90 min before flight. Be at airport by 8:30am Day 8.</span></span></div>
+    <div class="check-item"><span class="check-mark todo">!</span><span class="check-text"><strong>Travel insurance</strong><span>Book this. World Nomads or Allianz. Full coverage including medical evacuation. Three policies.</span></span></div>
+    <div class="check-item"><span class="check-mark todo">!</span><span class="check-text"><strong>Passports</strong><span>Confirm validity is at least six months past return date for all three. US passport holders need no visa.</span></span></div>
+  </div>
+
+  <h3 style="font-family:'Fraunces',serif;font-style:italic;font-size:24px;font-weight:500;margin-top:48px;margin-bottom:8px;color:var(--moss);">Booking priority</h3>
+
+  <div class="booking-tier">
+    <h4>Book now</h4>
+    <ul>
+      <li>Flights — Aer Lingus IAD to DUB</li>
+      <li>All four hotels (free cancellation rate)</li>
+      <li>Travel insurance for three</li>
+      <li>Rental car (free cancellation)</li>
+    </ul>
+  </div>
+
+  <div class="booking-tier soon">
+    <h4>Book within two weeks</h4>
+    <ul>
+      <li>Trinity Old Library + Book of Kells (Day 2, 9am slot)</li>
+      <li>EPIC Museum (Day 2)</li>
+      <li>Cliffs Cruise from Doolin (Day 4)</li>
+      <li>Gap of Dunloe boat trip (Day 7)</li>
+      <li>Bunratty Castle entry (Day 5)</li>
+    </ul>
+  </div>
+
+  <div class="booking-tier later">
+    <h4>One to two weeks before</h4>
+    <ul>
+      <li>Restaurant reservations: Ard Bia, Kai, Pichet, Treyvaud's</li>
+      <li>Last-night Howth dinner if doing it</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Budget -->
+<section id="budget">
+  <div class="section-eyebrow">The numbers</div>
+  <h2 class="section-title">Budget, <em>realistic</em>.</h2>
+
+  <p>This is a mid-range estimate for the three of you. Strip $1,500 by downgrading Hotel Europe and skipping the Ard Bia tier dinners. Add $3,000 by going premium economy and booking The Westbury in Dublin.</p>
+
+  <div class="budget-table">
+    <div class="budget-row"><span>Flights (Aer Lingus economy smart)</span><span class="amount">$3,000</span></div>
+    <div class="budget-row"><span>Hotels (4 properties, 7 nights)</span><span class="amount">$2,200</span></div>
+    <div class="budget-row"><span>Rental car, fuel, insurance</span><span class="amount">$700</span></div>
+    <div class="budget-row"><span>Activities and admissions</span><span class="amount">$450</span></div>
+    <div class="budget-row"><span>Meals (7 days)</span><span class="amount">$1,100</span></div>
+    <div class="budget-row"><span>Tolls, parking, tips, misc</span><span class="amount">$300</span></div>
+    <div class="budget-row"><span>Buffer (10%)</span><span class="amount">$775</span></div>
+    <div class="budget-row total"><span>Total</span><span class="amount">~$8,500</span></div>
+  </div>
+</section>
+
+<!-- Reference card -->
+<div class="reference" id="reference">
+  <div class="section-eyebrow">For the road</div>
+  <h2 class="section-title">Quick <em>reference</em>.</h2>
+
+  <div class="reference-grid">
+    <div class="reference-item"><strong>Emergency</strong><span>112 or 999 (all of Ireland)</span></div>
+    <div class="reference-item"><strong>US Embassy Dublin</strong><span>+353 1 668 8777<br>42 Elgin Road, Ballsbridge</span></div>
+    <div class="reference-item"><strong>Driving</strong><span>Left side, km/h, full insurance mandatory, watch for sheep</span></div>
+    <div class="reference-item"><strong>Tipping</strong><span>10–12% in restaurants, round up taxis, €1–2 per bag</span></div>
+    <div class="reference-item"><strong>Plug type</strong><span>UK 3-pin (same as London). Pack adapters.</span></div>
+    <div class="reference-item"><strong>Mobile</strong><span>eSIM via Three Ireland — ~€15 unlimited for 14 days</span></div>
+    <div class="reference-item"><strong>Currency</strong><span>Euro. Cards everywhere. Carry €100–200 cash for small spots.</span></div>
+    <div class="reference-item"><strong>Time zone</strong><span>Irish Standard Time (UTC+1 in May). 5 hours ahead of EST.</span></div>
+  </div>
+</div>
+
+<footer>
+  Built with care for the trip. v1 — May 2026.
+</footer>
+
+</div>
+
+<script>
+  // Highlight active day in nav on scroll
+  const sections = document.querySelectorAll('section[id], div[id="reference"]');
+  const navLinks = document.querySelectorAll('.day-nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.style.background = link.getAttribute('href') === '#' + id ? 'var(--moss)' : '';
+          link.style.color = link.getAttribute('href') === '#' + id ? 'var(--paper)' : '';
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
